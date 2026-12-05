@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triangle</title>
+    <style>
+        /* Сбрасываем лишние отступы и делаем фон страницы темным */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Стилизуем наш игровой холст */
+        canvas {
+            background-color: #111;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            border: 2px solid #333;
+            cursor: none;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = 900;
+        canvas.height = 900;
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+        ctx.fillStyle = "white";
+
+        const vertices = [
+            { x: 10, y: canvas.height - 10, color: "#ff0055" },  // Нижняя левая
+            { x: canvas.width / 2, y: 10, color: "#00ffcc" },  // Верхняя
+            { x: canvas.width - 10, y: canvas.height - 10, color: "#ffaa00" }  // Нижняя правая
+        ];
+
+        ctx.beginPath();
+        ctx.moveTo(vertices[0].x, vertices[0].y);
+        ctx.lineTo(vertices[1].x, vertices[1].y);
+        ctx.lineTo(vertices[2].x, vertices[2].y);
+        ctx.closePath();
+        ctx.stroke();
+
+        // 2. Задаем начальную точку (можно взять любую внутри или одну из вершин)
+        let currentX = canvas.width / 2;
+        let currentY = canvas.height / 2;
+
+        function drawFractal() {
+            // Рисуем по 200 точек за один кадр, чтобы фрактал проявлялся быстро
+            for (let i = 0; i < 10; i++) {
+                // Выбираем случайную вершину (индекс 0, 1 или 2)
+                const randomVertex = vertices[Math.floor(Math.random() * 3)];
+
+                // Находим середину между текущей точкой и выбранной вершиной
+                currentX = (currentX + randomVertex.x) / 2;
+                currentY = (currentY + randomVertex.y) / 2;
+
+                // 2. Берем цвет выбранной вершины и ставим точку
+                ctx.fillStyle = randomVertex.color;
+                // Ставим точку размером 1x1 пиксель
+                ctx.fillRect(currentX, currentY, 1, 1);
+            }
+
+            // Запускаем следующий кадр анимации
+            requestAnimationFrame(drawFractal);
+        }
+
+        // Старт!
+        drawFractal();
+    </script>
+</body>
+
+</html>
